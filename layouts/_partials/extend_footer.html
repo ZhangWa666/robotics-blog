@@ -1,0 +1,2 @@
+{{ $journal := resources.Get "js/journal.js" | minify | fingerprint }}<script type="module" src="{{ $journal.RelPermalink }}"></script>
+<dialog id="image-dialog" aria-label="图片查看器"><button class="image-close" aria-label="关闭大图">关闭 ×</button><img alt=""><p></p></dialog>

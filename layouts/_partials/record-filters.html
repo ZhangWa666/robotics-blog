@@ -1,0 +1,1 @@
+<div class="record-filters" aria-label="按记录类型筛选">{{ range slice "全部" "学习笔记" "代码实践" "排障记录" "软件教程" }}<button data-filter="{{ . }}" aria-pressed="{{ if eq . "全部" }}true{{ else }}false{{ end }}">{{ . }}</button>{{ end }}</div>

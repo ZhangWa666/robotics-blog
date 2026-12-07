@@ -1,0 +1,13 @@
+### 运行实验（命令教学版）
+
+在解压后的项目根目录打开终端，需要 Node.js 22 或更高版本。
+
+```text
+node experiments/robotics-lab/run.mjs
+```
+
+- **命令来源**：`node` 是 Node.js 的命令行运行程序，名称不是首字母缩写；JavaScript 是脚本语言名称。
+- **参数含义**：`experiments/robotics-lab/run.mjs` 是要执行的 JavaScript 模块文件的相对路径；`.mjs` 表示 JavaScript 模块文件。命令没有额外选项。
+- **预期结果**：终端输出坐标变换、逆运动学、相机投影和滤波指标；生成 `static/downloads/results.json` 与 `static/downloads/kalman.svg`。结果来自固定合成输入，每次运行应一致，仅可能有极小的跨平台浮点差异。
+
+[下载完整实验源码]({{ "downloads/robotics-examples.zip" | relURL }}) · [查看机器可读结果]({{ "downloads/results.json" | relURL }})

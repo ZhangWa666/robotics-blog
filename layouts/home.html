@@ -1,0 +1,12 @@
+{{ define "main" }}
+<section class="learning-hero">
+  <div class="hero-copy"><div class="identity"><span class="avatar">R.</span><span><strong>{{ site.Params.author }}</strong><small>机器人算法 · 学习与实践</small></span></div><h1>把学过的知识，<br>写成<span>自己的经验。</span></h1><p>{{ site.Params.description }}</p><div class="hero-buttons"><a class="button primary" href="{{ "posts/" | relURL }}">浏览学习笔记</a><a class="button" href="{{ "code/" | relURL }}">查看代码实践</a></div><div class="hero-process">原理推导 <b>/</b> 编码实现 <b>/</b> 调试排障 <b>/</b> 实践复盘</div></div>
+  <div class="notebook-preview"><div class="preview-top"><span class="orange-dot"></span><span>LEARNING LOG / 笔记预览</span><span class="badge">版式示例</span></div><h2>MuJoCo：从学习笔记到代码实践</h2><div class="preview-work"><ul><li>◎ 学习目标</li><li>⌘ 核心原理</li><li>〈〉代码实现</li><li>▤ 运行记录</li></ul><div class="mini-code"><div><i></i><i></i><i></i><span>learning-notes.py</span></div><pre><span># 记录一次完整的学习过程</span>
+<em>def</em> learning_record():
+    understand_the_model()
+    implement_and_verify()
+    document_the_findings()</pre></div></div><div class="preview-media"><a href="{{ "posts/media-guide/" | relURL }}#图片与动图">{{ partial "technical-figure.html" "arm" }}<span>图片</span></a><a href="{{ "posts/media-guide/" | relURL }}#图片与动图">{{ partial "technical-figure.html" "stewart" }}<span>GIF</span></a><a href="{{ "posts/media-guide/" | relURL }}#视频记录">{{ partial "technical-figure.html" "camera" }}<span>▷ 视频</span></a><p>笔记 + 源码<br>图片 + 动图 + 视频</p></div></div>
+</section>
+<section class="topic-section" aria-labelledby="topic-title"><h2 id="topic-title" class="section-title">按专题探索</h2><div class="topic-grid">{{ range hugo.Data.topics }}<a href="{{ printf "topics/%s/" .slug | relURL }}"><span class="topic-symbol" aria-hidden="true">{{ .symbol }}</span><strong>{{ .name }}</strong><span class="topic-corner" aria-hidden="true">＋</span></a>{{ end }}</div><div class="tool-tags"><span>常用工具 / 框架：</span>{{ range slice "MuJoCo" "Pinocchio" "MoveIt 2" "ROS 2" "MATLAB" "Python" "C++" "Qt" "Linux" }}<a href="{{ "posts/" | relURL }}?tool={{ . | urlquery }}">{{ . }}</a>{{ end }}</div></section>
+<section class="recent-section"><div class="feed-toolbar"><h2 class="section-title">最近的学习记录</h2>{{ partial "record-filters.html" . }}</div><p class="filter-status" role="status" aria-live="polite"></p>{{ partial "article-rows.html" (first 12 (where site.RegularPages "Section" "posts")) }}<div class="feed-bottom"><a href="{{ "posts/" | relURL }}">查看全部记录</a><a href="{{ "archives/" | relURL }}">按时间归档</a></div></section>
+{{ end }}

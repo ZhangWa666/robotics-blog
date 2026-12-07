@@ -1,0 +1,10 @@
+[
+ {"name":"机械臂","slug":"manipulators","symbol":"∠","description":"运动学、动力学、机器人建模与操作","subtopics":"正反解 · 雅可比 · 奇异性 · 抓取"},
+ {"name":"Stewart 平台","slug":"stewart","symbol":"⬡","description":"并联机构的几何、标定与运动分析","subtopics":"支链几何 · 正反解 · 运动空间 · 标定"},
+ {"name":"具身智能","slug":"embodied-ai","symbol":"◇","description":"从仿真环境到机器人策略的学习记录","subtopics":"强化学习 · 模仿学习 · 仿真到现实"},
+ {"name":"机器视觉","slug":"vision","symbol":"◎","description":"图像、深度、点云与三维几何","subtopics":"相机标定 · 点云 · 位姿估计"},
+ {"name":"机器学习","slug":"machine-learning","symbol":"⋈","description":"模型原理、训练过程与结果分析","subtopics":"基础算法 · 深度学习 · 模型评估"},
+ {"name":"规划与避障","slug":"planning","symbol":"⌁","description":"路径、轨迹、碰撞与运动约束","subtopics":"路径规划 · 轨迹规划 · 避障 · 时间参数化"},
+ {"name":"控制算法","slug":"control","symbol":"∿","description":"状态估计、反馈控制与系统验证","subtopics":"滤波 · PID · 力控 · 阻抗控制"},
+ {"name":"软件与工具","slug":"software","symbol":"⌘","description":"安装配置、使用教程与工程排障","subtopics":"ROS 2 · MuJoCo · Pinocchio · MATLAB · Linux"}
+]

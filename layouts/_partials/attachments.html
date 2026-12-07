@@ -1,0 +1,1 @@
+{{ with .Resources.Match "code/*" }}<section class="attachment-section"><h2>配套源码与附件</h2><p>文件版本与运行环境请参照正文说明。</p><div class="attachment-grid">{{ range . }}<a href="{{ .RelPermalink }}" download><span>〈〉</span><strong>{{ .Name | path.Base }}</strong><small>下载文件</small></a>{{ end }}</div></section>{{ end }}

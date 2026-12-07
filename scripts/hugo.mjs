@@ -1,0 +1,10 @@
+import { existsSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+const local = process.platform === 'win32' ? '.tools/hugo/hugo.exe' : '.tools/hugo/hugo';
+const command = existsSync(local) ? local : 'hugo';
+const args = process.argv.slice(2);
+if (!args.includes('server') && !args.includes('--cleanDestinationDir')) args.push('--cleanDestinationDir');
+if (args.includes('server') && !args.includes('--disableFastRender')) args.push('--disableFastRender');
+const result = spawnSync(command, args, { stdio: 'inherit' });
+if (result.error) console.error('请先安装 Hugo Extended，参考 README.md。', result.error.message);
+process.exit(result.status ?? 1);

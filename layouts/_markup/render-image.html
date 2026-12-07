@@ -1,0 +1,1 @@
+{{ $url := .Destination }}{{ with .Page.Resources.Get .Destination }}{{ $url = .RelPermalink }}{{ end }}<a class="media-link" href="{{ $url | safeURL }}"><img src="{{ $url | safeURL }}" alt="{{ .Text }}" {{ with .Title }}title="{{ . }}"{{ end }} loading="lazy"></a>

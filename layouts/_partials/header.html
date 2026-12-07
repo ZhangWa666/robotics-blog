@@ -1,0 +1,5 @@
+<header class="site-header"><nav class="site-nav" aria-label="主导航">
+<a class="site-brand" href="{{ site.Home.RelPermalink }}"><span class="brand-mark" aria-hidden="true">R.</span><span>{{ site.Title }}</span></a>
+<div class="nav-actions"><a href="{{ "search/" | relURL }}" class="search-button" aria-label="搜索文章">{{ partial "icon.html" "search" }}</a><button id="theme-toggle" aria-label="切换明暗主题">{{ partial "icon.html" "sun" }}</button><button class="mobile-menu" aria-label="展开导航" aria-expanded="false" aria-controls="main-menu">☰</button></div>
+<div class="site-menu" id="main-menu">{{ range site.Menus.main }}{{ if ne .Name "搜索" }}{{ $active := eq ($.RelPermalink | strings.TrimSuffix "/") ((.URL | relLangURL) | strings.TrimSuffix "/") }}<a href="{{ .URL | absLangURL }}" {{ if $active }}aria-current="page"{{ end }}>{{ .Name }}</a>{{ end }}{{ end }}</div>
+</nav>{{ if eq hugo.Environment "drafts" }}<div class="draft-preview-banner">本地草稿预览 · 包含待校对内容，正式构建不发布草稿</div>{{ end }}</header>

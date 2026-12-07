@@ -1,0 +1,6 @@
+{{ $src := .Get "src" }}{{ if not $src }}{{ errorf "media requires src: %s" .Page.File.Path }}{{ end }}
+{{ $url := $src }}{{ with .Page.Resources.Get $src }}{{ $url = .RelPermalink }}{{ else }}{{ if not (or (hasPrefix $src "https://") (hasPrefix $src "http://")) }}{{ errorf "Media not found in page bundle: %s (%s)" $src .Page.File.Path }}{{ end }}{{ end }}
+{{ $type := .Get "type" | default (cond (in (slice ".mp4" ".webm" ".ogv") (path.Ext $src)) "video" "image") }}
+<figure class="media-frame {{ if eq (path.Ext $src) ".gif" }}media-gif{{ end }}">
+{{ if eq $type "video" }}{{ $poster := .Get "poster" }}{{ with .Page.Resources.Get $poster }}{{ $poster = .RelPermalink }}{{ end }}<video controls preload="metadata" playsinline {{ with $poster }}poster="{{ . }}"{{ end }} aria-label="{{ .Get "alt" | default "过程视频" }}"><source src="{{ $url }}">浏览器不支持播放，请<a href="{{ $url }}">下载视频</a>。</video>{{ else }}<a class="media-link" href="{{ $url }}"><img src="{{ $url }}" alt="{{ .Get "alt" | default "学习记录图片" }}" loading="lazy"></a>{{ if eq (path.Ext $src) ".gif" }}<span class="format-badge">GIF</span>{{ end }}{{ end }}
+{{ with .Get "caption" }}<figcaption>{{ . }}</figcaption>{{ end }}</figure>

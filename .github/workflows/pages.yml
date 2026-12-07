@@ -1,0 +1,67 @@
+name: Build and deploy blog
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  TZ: Asia/Shanghai
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - name: Install verified Hugo
+        run: node scripts/install-hugo.mjs
+      - name: Check numerical experiments
+        run: node --test tests/*.test.mjs
+      - name: Reproduce results
+        run: node experiments/robotics-lab/run.mjs
+      - name: Package experiment sources
+        run: node scripts/package-lab.mjs
+      - name: Set project URL
+        id: pages
+        uses: actions/configure-pages@v6
+        if: github.event_name != 'pull_request'
+      - name: Build for Pages
+        if: github.event_name != 'pull_request'
+        env:
+          BLOG_BASE_URL: ${{ steps.pages.outputs.base_url }}/
+        run: node scripts/build-pages.mjs
+      - name: Build pull request preview
+        if: github.event_name == 'pull_request'
+        run: node scripts/hugo.mjs --minify
+      - name: Validate rendered site
+        run: node scripts/check-site.mjs
+      - name: Build with project subpath
+        run: node scripts/hugo.mjs --minify --baseURL https://example.org/robotics-blog/ --destination .tools/subpath
+      - name: Validate project subpath
+        run: node scripts/check-site.mjs .tools/subpath
+      - uses: actions/upload-pages-artifact@v4
+        if: github.event_name != 'pull_request'
+        with:
+          path: public
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4

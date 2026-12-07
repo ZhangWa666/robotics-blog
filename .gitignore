@@ -1,0 +1,10 @@
+.tools/
+public/
+resources/
+.hugo_build.lock
+node_modules/
+.DS_Store
+
+# Local imported drafts: remove the corresponding rule after reviewing for publication.
+/content/posts/mujoco-01/
+/content/posts/mujoco-course-index/

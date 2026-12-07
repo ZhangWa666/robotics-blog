@@ -1,0 +1,2 @@
+{{ $file := .Get "file" }}{{ $resource := .Page.Resources.Get $file }}{{ if not $resource }}{{ errorf "Code resource not found: %s" $file }}{{ end }}
+<div class="source-file"><div class="source-header"><span>〈〉 {{ $file | path.Base }}</span><a href="{{ $resource.RelPermalink }}" download>下载源码</a></div>{{ highlight $resource.Content (.Get "lang" | default "text") "linenos=table" }}</div>

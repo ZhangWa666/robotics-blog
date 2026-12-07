@@ -1,0 +1,74 @@
+baseURL = 'https://example.org/'
+locale = 'zh-CN'
+defaultContentLanguage = 'zh'
+title = '机器人算法札记'
+theme = 'PaperMod'
+timeZone = 'Asia/Shanghai'
+enableRobotsTXT = true
+hasCJKLanguage = true
+summaryLength = 100
+buildDrafts = false
+buildFuture = false
+
+[pagination]
+pagerSize = 8
+[outputs]
+home = ['HTML', 'RSS', 'JSON']
+[permalinks]
+posts = '/posts/:slug/'
+[taxonomies]
+category = 'categories'
+tag = 'tags'
+[params]
+description = '记录机器人、Stewart 平台、视觉与学习算法，以及代码、工具和解决问题的过程。'
+author = '娃仔'
+mainSections = ['posts']
+defaultTheme = 'light'
+ShowReadingTime = true
+ShowCodeCopyButtons = true
+ShowBreadCrumbs = true
+ShowPostNavLinks = true
+ShowToc = true
+TocOpen = false
+math = true
+disableSpecial1stPost = true
+[params.assets]
+favicon = 'favicon.svg'
+[params.fuseOpts]
+isCaseSensitive = false
+shouldSort = true
+threshold = 0.35
+keys = ['title', 'permalink', 'summary', 'content']
+[[menu.main]]
+name = '首页'
+url = '/'
+weight = 5
+[[menu.main]]
+name = '学习笔记'
+url = '/posts/'
+weight = 10
+[[menu.main]]
+name = '代码实践'
+url = '/code/'
+weight = 20
+[[menu.main]]
+name = '软件教程'
+url = '/tutorials/'
+weight = 25
+[[menu.main]]
+name = '专题'
+url = '/topics/'
+weight = 30
+[[menu.main]]
+name = '搜索'
+url = '/search/'
+weight = 50
+[[menu.main]]
+name = '关于我'
+url = '/about/'
+weight = 60
+[markup.goldmark.extensions.passthrough]
+enable = true
+[markup.goldmark.extensions.passthrough.delimiters]
+block = [['\[', '\]'], ['$$', '$$']]
+inline = [['\(', '\)'], ['$', '$']]
